@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id        Int        @id @default(autoincrement())
+  nombre    String     @db.VarChar(100)
+  correo    String     @unique @db.VarChar(191)
+  clave     String     @db.VarChar(255)
+  proyectos Proyecto[]
+}
+
+model Proyecto {
+  id           Int      @id @default(autoincrement())
+  nombre       String   @db.VarChar(150)
+  fecha_inicio DateTime @db.Date
+  estado       String   @db.VarChar(50)
+  responsable  String   @db.VarChar(100)
+  monto        Decimal  @db.Decimal(12, 2)
+  created_by   Int
+  creador      Usuario  @relation(fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([created_by])
+}
