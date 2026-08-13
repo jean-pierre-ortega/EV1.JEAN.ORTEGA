@@ -80,7 +80,7 @@ Ejemplos de componentes o tareas que pueden requerir autorizaciones independient
 - implementación del middleware de autenticación;
 - implementación de rutas protegidas;
 - creación de vistas;
-- cambios relevantes relacionados con Git o GitHub;
+- cambios relevantes relacionados con Git
 - documentación final.
 
 Estos ejemplos son orientativos y no obligan a utilizar exactamente esa división.
@@ -242,7 +242,7 @@ No eliminar bases de datos, tablas, datos o migraciones existentes sin autorizac
 cuando dicha eliminación pueda provocar pérdida de información.
 
 
-# Git y GitHub
+# Git
 
 Git se utilizará durante el desarrollo del proyecto.
 
