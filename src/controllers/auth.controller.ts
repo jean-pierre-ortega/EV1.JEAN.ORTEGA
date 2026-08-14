@@ -2,10 +2,15 @@ import bcrypt from "bcrypt";
 import type { RequestHandler } from "express";
 
 import { Prisma } from "../generated/prisma/client.js";
+import { createAccessToken } from "../lib/jwt.js";
 import { prisma } from "../lib/prisma.js";
-import { validateRegistration } from "../validators/auth.validator.js";
+import {
+  validateLogin,
+  validateRegistration,
+} from "../validators/auth.validator.js";
 
 const bcryptRounds = 12;
+const dummyPasswordHash = "$2b$12$fTYbPfldrZ4Z57tINAW45Of4CnCr5GiWks4REhtmmfX2d4EZlP6aS";
 
 export const registerUser: RequestHandler = async (request, response) => {
   const validation = validateRegistration(request.body);
@@ -46,4 +51,42 @@ export const registerUser: RequestHandler = async (request, response) => {
 
     throw error;
   }
+};
+
+export const loginUser: RequestHandler = async (request, response) => {
+  const validation = validateLogin(request.body);
+
+  if (!validation.valid) {
+    response.status(400).json({
+      error: "Los datos enviados no son válidos.",
+      details: validation.errors,
+    });
+    return;
+  }
+
+  const { correo, clave } = validation.data;
+  const usuario = await prisma.usuario.findUnique({
+    where: { correo },
+    select: { id: true, nombre: true, correo: true, clave: true },
+  });
+  const passwordMatches = await bcrypt.compare(
+    clave,
+    usuario?.clave ?? dummyPasswordHash,
+  );
+
+  if (!usuario || !passwordMatches) {
+    response.status(401).json({ error: "Credenciales incorrectas." });
+    return;
+  }
+
+  const token = createAccessToken(usuario.id);
+
+  response.status(200).json({
+    token,
+    usuario: {
+      id: usuario.id,
+      nombre: usuario.nombre,
+      correo: usuario.correo,
+    },
+  });
 };
