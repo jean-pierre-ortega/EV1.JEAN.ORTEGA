@@ -13,15 +13,18 @@
     "prisma:validate": "prisma validate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "db:check": "tsx src/scripts/check-database.ts"
+    "db:check": "tsx src/scripts/check-database.ts",
+    "registration:check": "tsx src/scripts/check-registration.ts"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.9.1",
     "@prisma/client": "^7.9.1",
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.2.0",
     "prisma": "^7.9.1",
