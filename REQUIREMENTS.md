@@ -96,7 +96,7 @@ Antes de persistirla se debe generar un hash mediante `bcrypt`.
 
 # 5. Modelo Proyecto
 
-Se debe generar o actualizar un modelo llamado `Proyecto`.
+Se debe generar o un modelo llamado `Proyecto`.
 
 Debe contener los siguientes campos:
 
@@ -420,29 +420,8 @@ No deben publicarse:
 - información sensible que no deba formar parte del repositorio;
 - `node_modules`.
 
-# 21. Documentación final
 
-El proyecto deberá contar con un `README.md` que facilite su revisión y ejecución.
-
-El README deberá documentar, cuando corresponda:
-
-- descripción general del proyecto;
-- tecnologías utilizadas;
-- instalación de dependencias;
-- configuración de variables de entorno;
-- cómo levantar MySQL mediante Docker;
-- configuración necesaria de Prisma;
-- migraciones necesarias;
-- cómo ejecutar el servidor;
-- funcionalidades implementadas;
-- endpoints relevantes;
-- procedimiento básico para comprobar el funcionamiento.
-
-El README está dirigido a una persona que quiera revisar o ejecutar el proyecto.
-
-No debe confundirse con `AGENTS.md`, que contiene instrucciones para Codex.
-
-# 22. Alcance y forma de implementación
+# 21. Alcance y forma de implementación
 
 Este documento describe el resultado final esperado del proyecto.
 

@@ -16,7 +16,8 @@
     "db:check": "tsx src/scripts/check-database.ts",
     "registration:check": "tsx src/scripts/check-registration.ts",
     "login:check": "tsx src/scripts/check-login.ts",
-    "auth:check": "tsx src/scripts/check-auth-middleware.ts"
+    "auth:check": "tsx src/scripts/check-auth-middleware.ts",
+    "projects:check": "tsx src/scripts/check-project-crud.ts"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.9.1",
